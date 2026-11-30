@@ -113,7 +113,9 @@ ul{list-style:none}
 
 /* ===== сцена берега ===== */
 .stage{position:relative;height:360svh}
-.stage.hero-stage{height:100svh}
+.stage.hero-stage,.stage.place-stage{height:100svh}
+.place-stage .state h3{cursor:pointer}
+.place-stage .state h3:hover{color:rgba(14,27,61,.7)}
 .anchor{position:absolute;left:0;width:1px;height:1px;pointer-events:none}
 .a-wind{top:calc((100% - 100svh)*.52)}.a-flood{top:calc((100% - 100svh)*.9)}
 .stage-pin{position:sticky;top:0;height:100svh;overflow:hidden;background:linear-gradient(180deg,#F6F4EE 0,var(--paper) 60%)}
@@ -183,7 +185,7 @@ ul{list-style:none}
 
 @media (max-width:820px){
   .stage{height:320svh}
-  .stage.hero-stage{height:100svh}
+  .stage.hero-stage,.stage.place-stage{height:100svh}
   .stage{--mb:calc(58px + env(safe-area-inset-bottom));--sch:var(--sch-p,clamp(210px,calc(100svh - 470px),52svh))}
   .stage[data-state="hero"]{--sch:var(--sch-h,clamp(210px,calc(100svh - 470px),52svh))}
   .scene{inset:auto 0 var(--mb) 0;height:var(--sch);transition:height .7s var(--ease);--hz:56%;--rh:127.3%;--iw:100%}

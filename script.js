@@ -263,11 +263,12 @@
     gsap.set($$('.rl-houses, .rl-dim, .rl-t', st), { opacity: 0 });
     gsap.set($$('.sc-glint', st), { opacity: 0 });
     var E = 'power2.inOut', q = function (sel) { return $$(sel, st); };
-    var tl = gsap.timeline({ defaults: { ease: E }, scrollTrigger: { trigger: st, start: 'top top', end: 'bottom bottom', scrub: .7, onUpdate: function (self) {
-      var p = self.progress, s = p < .36 ? 'lake' : p < .68 ? 'wind' : 'flood';
-      if (st.dataset.state !== s) { st.dataset.state = s; ctl.forEach(function (b) { b.classList.toggle('on', b.dataset.go === s); b.setAttribute('aria-pressed', String(b.dataset.go === s)); }); }
-      bar.style.setProperty('--p', p.toFixed(3));
-    } } });
+    var tl = gsap.timeline({ paused: true, defaults: { ease: E } });
+    var order = ['lake', 'wind', 'flood'], pos = { lake: .1, wind: .52, flood: 1 };
+    function mark(s) {
+      st.dataset.state = s;
+      ctl.forEach(function (b) { b.classList.toggle('on', b.dataset.go === s); b.setAttribute('aria-pressed', String(b.dataset.go === s)); });
+    }
     // озеро: зеркальная гладь, круги на воде
     tl.to(q('.sc-rings'), { opacity: .8, duration: .1 }, .04)
       // ветер
@@ -289,12 +290,35 @@
       .to(q('.rl-dim, .rl-t'), { opacity: 1, duration: .04, stagger: .01 }, .82)
       .to({}, { duration: .1 }, .9);
     setRip();
-    // кнопки сцены
-    var pos = { lake: .1, wind: .52, flood: .9 };
-    ctl.forEach(function (b) { b.addEventListener('click', function () {
-      var y = st.offsetTop + (st.offsetHeight - window.innerHeight) * pos[b.dataset.go];
-      if (lenis) lenis.scrollTo(y, { duration: 1.6 }); else window.scrollTo({ top: y, behavior: 'smooth' });
-    }); });
+    // смена состояний: кнопки, заголовки, автосмена, пока блок на экране
+    var water = $('.sc-water', st), cur = 'lake', auto = !reduce, inView = false, timer = null;
+    function go(s, instant) {
+      if (s === cur && !instant) return;
+      var from = order.indexOf(cur), to = order.indexOf(s);
+      cur = s; mark(s);
+      if (instant || reduce) { tl.progress(pos[s]); return; }
+      if (Math.abs(to - from) > 1) {
+        // через шаг (вода -> озеро) не прогоняем ветер: короткая смена кадра
+        gsap.timeline().to(water, { opacity: 0, duration: .35, ease: 'power1.in' })
+          .add(function () { tl.pause(); tl.progress(pos[s]); })
+          .to(water, { opacity: 1, duration: .6, ease: 'power1.out' });
+      } else tl.tweenTo(pos[s], { duration: 1.5, ease: 'power2.inOut' });
+    }
+    var DWELL = 7;
+    function tick() {
+      if (timer) timer.kill();
+      if (!auto || !inView) return;
+      var i = order.indexOf(cur);
+      timer = gsap.fromTo(bar, { '--p': i / 3 }, { '--p': (i + 1) / 3, duration: DWELL, ease: 'none', onComplete: function () { go(order[(i + 1) % 3]); tick(); } });
+    }
+    function pick(s) { auto = false; if (timer) timer.kill(); bar.style.setProperty('--p', (order.indexOf(s) + 1) / 3); go(s); }
+    ctl.forEach(function (b) { b.addEventListener('click', function () { pick(b.dataset.go); }); });
+    $$('.state', st).forEach(function (a) { $('h3', a).addEventListener('click', function () { pick(a.dataset.s); }); });
+    ScrollTrigger.create({ trigger: st, start: 'top 60%', end: 'bottom 40%', onToggle: function (s) { inView = s.isActive; if (inView) tick(); else if (timer) timer.pause(); } });
+    // якоря #veter / #voda открывают своё состояние
+    function fromHash() { var h = location.hash; if (h === '#veter') pick('wind'); else if (h === '#voda') pick('flood'); }
+    doc.addEventListener('click', function (e) { var a = e.target.closest('a[href="#veter"],a[href="#voda"]'); if (a) setTimeout(function () { pick(a.getAttribute('href') === '#veter' ? 'wind' : 'flood'); }, 400); });
+    mark('lake'); go('lake', true); fromHash();
     // вход героя
     if (!reduce) {
       var hero = $('.hero-copy'), h1 = $('.h1', hero);
