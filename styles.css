@@ -517,10 +517,10 @@ ul{list-style:none}
 .logo .lg-m{width:42px;height:42px;flex:none;display:block}
 .lg-w{font:500 21px/1.05 var(--serif);letter-spacing:.005em}
 .lg-t,.lg-n{font:inherit;color:inherit;letter-spacing:inherit;text-transform:none}
-@media (max-width:520px){.logo.logo-t{gap:9px}.lg-m{width:36px;height:36px}.lg-w{font-size:16px;display:flex;flex-direction:column;gap:2px}}
-@media (max-width:400px){.logo.logo-t{gap:6px}.logo .lg-m{width:28px;height:28px}.lg-w{font-size:13.5px}}
+@media (max-width:520px){.logo.logo-t{gap:9px}.lg-m{width:36px;height:36px}.lg-w{font-size:18px;display:flex;flex-direction:column;gap:2px}}
+@media (max-width:400px){.logo.logo-t{gap:6px}.logo .lg-m{width:28px;height:28px}.lg-w{font-size:16.5px}}
 /* счётчик не двигает соседей (30.11.2026) */
 .area-pts{grid-template-columns:clamp(210px,19vw,330px) minmax(0,1fr) minmax(0,1fr)}
 .area-pts .trees b{font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
 @media (max-width:900px){.area-pts{grid-template-columns:minmax(0,1fr)}}
-@media (min-width:1361px) and (max-width:1560px){.logo.logo-t{gap:9px}.lg-w{font-size:16.5px;display:flex;flex-direction:column;gap:2px}.logo .lg-m{width:34px;height:34px}}
+@media (min-width:1361px) and (max-width:1560px){.logo.logo-t{gap:9px}.lg-w{font-size:19px;display:flex;flex-direction:column;gap:2px}.logo .lg-m{width:34px;height:34px}}
