@@ -277,7 +277,7 @@
       .to(q('.sc-glint.g1'), { opacity: .7, duration: .1 }, .35)
       .to(q('.sc-glint.g2'), { opacity: .45, duration: .1 }, .35)
       .to(q('.sc-wind'), { opacity: .9, duration: .1 }, .35)
-      .fromTo(q('.sc-rose'), { opacity: 0, rotate: -60, scale: .8 }, { opacity: 1, rotate: 0, scale: 1, duration: .1 }, .37)
+      .fromTo(q('.sc-rose'), { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: .1 }, .37)
       // вода: разрез рельефа
       .to(q('.sc-wind'), { opacity: 0, duration: .07 }, .66)
       .to(q('.sc-rose'), { opacity: 0, duration: .06 }, .66)
