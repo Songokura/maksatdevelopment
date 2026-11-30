@@ -3,7 +3,7 @@ window.SITE_EN = {
 "meta.title":"Bereke Park - business-class apartments by the lake in Aktobe | Maksat Development",
 "nav.place":"Location","nav.apt":"Apartments and prices","nav.pay":"Purchase terms","nav.home":"The building","nav.area":"The district","nav.dev":"Developer","nav.cont":"Contacts",
 "ui.wa":"Message on WhatsApp","ui.call":"Call","ui.ig":"Construction progress on Instagram",
-"place.years":"2017 · 2024","place.n":"N","place.swl":"South-west wind","place.sw":"SW",
+"place.years":"2017 · 2024","logo.t":"LLP","place.n":"N","place.swl":"South-west wind","place.sw":"SW",
 "hero.kicker":"Aktobe · Business class · Apartments from the developer",
 "hero.h1":"Business-class apartments <em>by&nbsp;a private lake</em> in&nbsp;Aktobe",
 "hero.lead":"2-, 3- and 4-room apartments from 82 to 179&nbsp;m². Price - from 405,000&nbsp;KZT per&nbsp;m² with 100% payment or a standard mortgage.",

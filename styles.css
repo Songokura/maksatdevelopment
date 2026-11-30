@@ -511,3 +511,15 @@ ul{list-style:none}
 .dev-media .dv2 img{aspect-ratio:4/3}
 .dev-media .dv1{width:92%}
 @media (max-width:900px){.area-pts{grid-template-columns:minmax(0,1fr)}.dev-grid{grid-template-areas:"a" "c"}.dev-media .dv2{right:0;width:44%;border-width:5px}.dev-media .dv1{width:100%}}
+
+/* шапка: название ТОО текстом (30.11.2026) */
+.logo-t{gap:8px;color:#fff;white-space:nowrap;align-items:baseline;padding:10px 16px 12px}
+.lg-t{font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--champ)}
+.lg-n{font:500 23px/1 var(--serif);letter-spacing:.005em}
+@media (max-width:520px){.logo-t{flex-direction:column;align-items:flex-start;gap:4px;padding:7px 11px}.lg-t{font-size:9.5px}.lg-n{font-size:17px}}
+@media (max-width:400px){.lg-n{font-size:15.5px}}
+/* счётчик не двигает соседей (30.11.2026) */
+.area-pts{grid-template-columns:clamp(210px,19vw,330px) minmax(0,1fr) minmax(0,1fr)}
+.area-pts .trees b{font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+@media (max-width:900px){.area-pts{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:1361px) and (max-width:1560px){.logo-t{flex-direction:column;align-items:flex-start;gap:4px;padding:8px 13px}.lg-t{font-size:10px}.lg-n{font-size:19px}}
