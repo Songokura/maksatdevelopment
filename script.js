@@ -381,7 +381,6 @@
     });
     gsap.fromTo('.faq-bg', { yPercent: 5 }, { yPercent: -5, ease: 'none', scrollTrigger: { trigger: '.faq', start: 'top bottom', end: 'bottom top', scrub: true } });
     gsap.fromTo('.lead-bg img', { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.lead-sec', start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.from('.map-card', { y: 60, opacity: 0, duration: 1.1, ease: ease, scrollTrigger: { trigger: '.office-media', start: 'top 70%' } });
     gsap.from('.form', { y: 40, opacity: 0, duration: 1.1, ease: ease, scrollTrigger: { trigger: '.form', start: 'top 85%' } });
     window.addEventListener('load', function () { ScrollTrigger.refresh(); });
   }

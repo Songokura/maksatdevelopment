@@ -470,3 +470,28 @@ ul{list-style:none}
   .js .rv,.js .sec-head>*{opacity:1;transform:none}
   .dr .ln{stroke-dashoffset:0}
 }
+
+/* объединённые блоки 30.11.2026 */
+.pay-in{margin-top:clamp(48px,6vw,90px);scroll-margin-top:90px}
+.pay-h{font:500 clamp(26px,2.6vw,40px)/1.1 var(--serif);margin-bottom:22px}
+.pay-in .pay-col{padding-top:22px;padding-bottom:24px}
+.pay-in .pay-num{margin-top:16px}
+.pay-in .pay-num b{font-size:clamp(40px,4.2vw,68px)}
+.pay-in .pay-foot{margin-top:26px}
+.pay-in + .note{margin-top:26px}
+.home .row{margin-bottom:clamp(44px,5vw,80px)}
+.home .row .ph img,.home .scheme svg{aspect-ratio:16/11}
+.home .row-text{gap:clamp(20px,2.2vw,32px)}
+.area .sec-head{margin-bottom:0}
+.area-pts{display:grid;align-items:end;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,70px);margin:clamp(28px,3vw,44px) auto clamp(36px,4vw,60px)}
+.cont{position:relative}
+.cont-office{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,90px);align-items:start}
+.cont-office .office-dl dd .tels,.office-dl .tels{display:grid;gap:4px}
+.office-dl .big-tel{font-size:clamp(20px,1.7vw,26px)}
+.office-dl .cont-a{font-size:17px}
+.cont-office .hero-btns{margin-top:28px}
+.cont-ig{margin-top:14px}
+.cont-office .office-media{padding-bottom:0;position:sticky;top:100px}
+.cont-office .office-media .ph img{aspect-ratio:4/5}
+@media (max-width:900px){.cont-office{grid-template-columns:minmax(0,1fr)}.cont-office .office-media{position:relative;top:auto;order:-1}.cont-office .office-media .ph img{aspect-ratio:3/2}.area-pts{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.pay-in .pay-col{padding:14px 0 16px}.pay-in .pay-num{margin-top:6px}.pay-in .pay-num b{font-size:36px}.pay-in .pay-bar{margin-top:12px}.pay-in .pay-t{margin-top:10px}.pay-in .pay-foot{margin-top:18px;gap:12px}.office-dl>div{grid-template-columns:96px minmax(0,1fr);gap:12px;padding:12px 0}.office-dl dt{word-break:break-word}}
