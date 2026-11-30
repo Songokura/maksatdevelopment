@@ -299,12 +299,12 @@
       if (instant || reduce) { tl.progress(pos[s]); return; }
       if (Math.abs(to - from) > 1) {
         // через шаг (вода -> озеро) не прогоняем ветер: короткая смена кадра
-        gsap.timeline().to(water, { opacity: 0, duration: .35, ease: 'power1.in' })
+        gsap.timeline().to(water, { opacity: 0, duration: .2, ease: 'power1.in' })
           .add(function () { tl.pause(); tl.progress(pos[s]); })
-          .to(water, { opacity: 1, duration: .6, ease: 'power1.out' });
-      } else tl.tweenTo(pos[s], { duration: 1.5, ease: 'power2.inOut' });
+          .to(water, { opacity: 1, duration: .35, ease: 'power1.out' });
+      } else tl.tweenTo(pos[s], { duration: .7, ease: 'power2.out' });
     }
-    var DWELL = 7;
+    var DWELL = 4;
     function tick() {
       if (timer) timer.kill();
       if (!auto || !inView) return;
