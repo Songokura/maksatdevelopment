@@ -105,7 +105,7 @@
     // площади
     var same = APTS.filter(function (x) { return x.rooms === state.rooms; });
     elAreas.innerHTML = '';
-    if (same.length > 1) same.forEach(function (x) {
+    same.forEach(function (x) {
       var b = doc.createElement('button'); b.type = 'button'; b.textContent = x.area + NB + plain(t('apt.m2'));
       b.setAttribute('aria-pressed', String(x.id === state.id));
       b.addEventListener('click', function () { state.id = x.id; state.plan = 0; renderPicker(true); });

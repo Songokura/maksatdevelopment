@@ -238,9 +238,12 @@ ul{list-style:none}
 .seg button[aria-pressed="true"]{color:#fff}
 .seg-pill{position:absolute;top:4px;bottom:4px;left:0;width:10px;background:var(--blue);border-radius:2px;transition:transform var(--t2) var(--ease),width var(--t2) var(--ease)}
 .pk-card{margin-top:clamp(28px,3.4vw,52px)}
-.pk-areas{display:flex;gap:8px;min-height:40px;margin-bottom:18px}
-.pk-areas button{height:40px;padding:0 16px;border:1px solid var(--line);border-radius:999px;font-weight:500;font-size:14.5px;transition:background var(--t1) var(--ease),color var(--t1) var(--ease),border-color var(--t1) var(--ease)}
-.pk-areas button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pk-arearow{display:grid;gap:8px;margin:6px 0 4px}
+.pk-arealab{font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.seg-area{gap:4px}
+.seg-area button{border-radius:2px;font-size:16px;font-weight:600;transition:background var(--t1) var(--ease),color var(--t1) var(--ease)}
+.seg-area button[aria-pressed="true"]{background:var(--blue);color:#fff}
+@media (hover:hover){.seg-area button:not([aria-pressed="true"]):hover{background:rgba(0,28,119,.08)}}
 .pk-name{font:500 clamp(28px,3vw,46px)/1.06 var(--serif)}
 .pk-rows{margin-top:26px;border-top:1px solid var(--line)}
 .pk-rows>div{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--line)}
@@ -262,7 +265,7 @@ ul{list-style:none}
 .sheet-vars button[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
 .sheet-mark{position:absolute;right:24px;bottom:22px;font:500 italic 16px var(--serif);color:var(--champ-d)}
 @media (max-width:480px){.btn{white-space:normal;text-align:center;line-height:1.2;padding:10px 18px}}
-@media (hover:none){.pk-areas button{height:44px}.sheet-vars button{width:44px;height:44px}}
+@media (hover:none){.sheet-vars button{width:44px;height:44px}}
 @media (max-width:900px){.picker{grid-template-columns:minmax(0,1fr)}.seg-pay{grid-auto-flow:row}.seg button{min-height:48px}}
 
 /* ===== входит в стоимость ===== */

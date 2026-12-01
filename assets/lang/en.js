@@ -17,7 +17,7 @@ window.SITE_EN = {
 "apt.lead":"Choose the number of rooms and the payment method - the card will show the floor plan, the area and the price calculation.",
 "apt.r2":"2 rooms","apt.r3":"3 rooms","apt.r4":"4 rooms",
 "apt.p1":"100% payment or standard mortgage","apt.p2":"Developer instalment plan",
-"apt.area":"Area","apt.rate":"Price per m²","apt.total":"Price calculation","apt.btn":"Check availability and floor","apt.open":"Open the floor plan","apt.stub":"Floor plan on request",
+"apt.area":"Area","apt.pickarea":"Apartment area","apt.rate":"Price per m²","apt.total":"Price calculation","apt.btn":"Check availability and floor","apt.open":"Open the floor plan","apt.stub":"Floor plan on request",
 "apt.note":"The price is calculated as the apartment area multiplied by the price per m². Under mortgage programmes where the bank charges the developer a compensation fee, the price is higher and is quoted separately. Availability and floor are confirmed by the manager.",
 "apt.n82":"2-room apartment, 81.27&nbsp;m²","apt.n101":"2-room apartment, 100.52&nbsp;m²","apt.n125":"3-room apartment, 124.97&nbsp;m²","apt.n3":"3-room apartment, 145-149&nbsp;m²","apt.n4":"4-room apartment, 175-179&nbsp;m²",
 "apt.m2":"m²","apt.cur":"KZT","apt.range":"from {a} to {b}&nbsp;{cur}",
