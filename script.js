@@ -12,8 +12,9 @@
 
   /* ---------- язык ---------- */
   var RU = {
-    'apt.n82': '2-комнатная квартира 82' + NB + 'м²',
-    'apt.n101': '2-комнатная квартира 101' + NB + 'м²',
+    'apt.n82': '2-комнатная квартира 81,27' + NB + 'м²',
+    'apt.n101': '2-комнатная квартира 100,52' + NB + 'м²',
+    'apt.n125': '3-комнатная квартира 124,97' + NB + 'м²',
     'apt.n3': '3-комнатная квартира 145-149' + NB + 'м²',
     'apt.n4': '4-комнатная квартира 175-179' + NB + 'м²',
     'apt.m2': 'м²', 'apt.cur': 'тг', 'apt.range': 'от {a} до {b}' + NB + '{cur}',
@@ -67,8 +68,9 @@
 
   /* ---------- подбор квартиры ---------- */
   var APTS = [
-    { id: '82', rooms: 2, name: 'apt.n82', area: '82', a: [82], plans: [] },
-    { id: '101', rooms: 2, name: 'apt.n101', area: '101', a: [101], plans: [] },
+    { id: '82', rooms: 2, name: 'apt.n82', area: '81,27', a: [81.27], plans: ['plan-2k-81'] },
+    { id: '101', rooms: 2, name: 'apt.n101', area: '100,52', a: [100.52], plans: ['plan-2k-100'] },
+    { id: '125', rooms: 3, name: 'apt.n125', area: '124,97', a: [124.97], plans: ['plan-3k-125'] },
     { id: '3', rooms: 3, name: 'apt.n3', area: '145-149', a: [145, 149], plans: ['plan-11'] },
     { id: '4', rooms: 4, name: 'apt.n4', area: '175-179', a: [175, 179], plans: ['plan-22'] }
   ];
@@ -111,7 +113,7 @@
     });
     // планировка
     var has = a.plans.length > 0;
-    elView.hidden = !has; elStub.hidden = has; $('.pk-open').hidden = !has;
+    elView.hidden = !has; if (elStub) elStub.hidden = has; $('.pk-open').hidden = !has;
     elVars.innerHTML = '';
     if (has) {
       var src = 'assets/plans/' + a.plans[state.plan] + '.webp';
@@ -126,7 +128,7 @@
         b.addEventListener('click', function () { state.plan = i; renderPicker(true); });
         elVars.appendChild(b);
       });
-    } else if (anim && window.gsap && !reduce) gsap.fromTo(elStub, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5 });
+    } else if (elStub && anim && window.gsap && !reduce) gsap.fromTo(elStub, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5 });
   }
   function movePills() {
     $$('.seg').forEach(function (seg) {
