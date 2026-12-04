@@ -1,4 +1,5 @@
 window.SITE_EN = {
+"credit.artsign":"Website developed by",
 "ui.skip":"Skip to apartments and prices",
 "meta.title":"Bereke Park - elite apartments by the lake in Aktobe | Maksat Development",
 "nav.place":"Location","nav.apt":"Apartments and prices","nav.pay":"Purchase terms","nav.home":"The building","nav.area":"The district","nav.dev":"Developer","nav.cont":"Contacts",

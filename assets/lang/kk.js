@@ -1,4 +1,5 @@
 window.SITE_KK = {
+"credit.artsign":"Сайтты әзірлеген компания",
 "ui.skip":"Пәтерлер мен бағаларға өту",
 "meta.title":"Bereke Park - Ақтөбедегі көл жағасындағы элиталық пәтерлер | Maksat Development",
 "nav.place":"Орны","nav.apt":"Пәтерлер мен бағалар","nav.pay":"Сатып алу шарттары","nav.home":"Үй","nav.area":"Аудан","nav.dev":"Құрылыс салушы","nav.cont":"Байланыс",
