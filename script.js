@@ -250,10 +250,10 @@
     var VS = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
     var FS = 'precision mediump float;varying vec2 v;uniform sampler2D im,mk;uniform vec4 cr;uniform float t;' +
       'void main(){vec2 u=cr.xy+vec2(v.x,.69+v.y*.31)*cr.zw;float m=texture2D(mk,u).r;if(m<.01){gl_FragColor=vec4(0.);return;}' +
-      'float d=.35+.65*smoothstep(.72,1.,u.y);' +
-      'float w1=sin(u.y*520.-t*1.7+sin(u.x*14.+t*.6)*2.2);float w2=sin(u.y*330.+u.x*36.-t*1.1);' +
-      'vec2 o=vec2(w1*.0021+w2*.0011,w2*.0009)*d;vec3 c=texture2D(im,u+o).rgb;' +
-      'c+=vec3(.06)*pow(max(0.,w1*w2),6.)*d;gl_FragColor=vec4(c*m,m);}';
+      'float d=(.55+.45*smoothstep(.72,1.,u.y))*smoothstep(.15,.85,m);' +
+      'float w1=sin(u.y*240.-t*2.4+sin(u.x*8.+t*.9)*2.6);float w2=sin(u.y*150.+u.x*26.-t*1.7);float w3=sin(u.y*90.-u.x*14.+t*1.2);' +
+      'vec2 o=vec2(w1*.0055+w2*.003+w3*.002,w2*.0024)*d;vec3 c=texture2D(im,u+o).rgb;' +
+      'c*=1.-.06*w2*d;c+=vec3(.18,.2,.22)*pow(max(0.,w1*w2),3.)*d;gl_FragColor=vec4(c*m,m);}';
     function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
     var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
     if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
