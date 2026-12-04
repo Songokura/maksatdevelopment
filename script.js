@@ -241,19 +241,63 @@
     stage(); reveals();
   }
 
+  // герой: живая вода на WebGL - рябь только по маске озера (hero-bp-water.png), каждый кадр на видеокарте
+  function heroWater() {
+    var cv = $('.hb-gl'), img = $('.hb-img');
+    if (!cv || !img || reduce) return;
+    var gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
+    if (!gl) return;
+    var VS = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+    var FS = 'precision mediump float;varying vec2 v;uniform sampler2D im,mk;uniform vec4 cr;uniform float t;' +
+      'void main(){vec2 u=cr.xy+vec2(v.x,.69+v.y*.31)*cr.zw;float m=texture2D(mk,u).r;if(m<.01){gl_FragColor=vec4(0.);return;}' +
+      'float d=.35+.65*smoothstep(.72,1.,u.y);' +
+      'float w1=sin(u.y*520.-t*1.7+sin(u.x*14.+t*.6)*2.2);float w2=sin(u.y*330.+u.x*36.-t*1.1);' +
+      'vec2 o=vec2(w1*.0021+w2*.0011,w2*.0009)*d;vec3 c=texture2D(im,u+o).rgb;' +
+      'c+=vec3(.06)*pow(max(0.,w1*w2),6.)*d;gl_FragColor=vec4(c*m,m);}';
+    function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+    var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    var lp = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
+    var uT = gl.getUniformLocation(pr, 't'), uC = gl.getUniformLocation(pr, 'cr');
+    gl.uniform1i(gl.getUniformLocation(pr, 'im'), 0); gl.uniform1i(gl.getUniformLocation(pr, 'mk'), 1);
+    function tex(unit, el) {
+      gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, el);
+    }
+    var IA = 1920 / 1009, ready = 0, on = true, raf = 0, t0 = performance.now();
+    function size() {
+      var r = cv.parentNode.getBoundingClientRect(), c = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+      cv.width = Math.max(1, Math.round(c.width * dpr)); cv.height = Math.max(1, Math.round(c.height * dpr));
+      gl.viewport(0, 0, cv.width, cv.height);
+      // та же кадровка, что object-fit:cover + object-position у картинки
+      var pos = getComputedStyle(img).objectPosition.split(' '), px = parseFloat(pos[0]) / 100, py = parseFloat(pos[1]) / 100;
+      var BA = r.width / Math.max(r.height, 1), fx = 1, fy = 1;
+      if (BA > IA) fy = IA / BA; else fx = BA / IA;
+      gl.uniform4f(uC, (1 - fx) * px, (1 - fy) * py, fx, fy);
+    }
+    function draw(now) { gl.uniform1f(uT, (now - t0) / 1000); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+    function frame(now) { raf = 0; if (!on || ready < 2) return; draw(now); raf = requestAnimationFrame(frame); }
+    function go() { if (!raf && on && ready === 2) raf = requestAnimationFrame(frame); }
+    function load(src, unit) {
+      var im = new Image(); im.decoding = 'async';
+      im.onload = function () { tex(unit, im); ready++; if (ready === 2) { size(); go(); } };
+      im.src = src;
+    }
+    function start() { load(img.currentSrc || img.src, 0); load('assets/photos/hero-bp-water.png', 1); }
+    if (img.complete && img.naturalWidth) start(); else img.addEventListener('load', start, { once: true });
+    window.addEventListener('resize', function () { if (ready === 2) { size(); draw(performance.now()); } });
+    new IntersectionObserver(function (es) { on = es[0].isIntersecting && !document.hidden; go(); }).observe(cv);
+    document.addEventListener('visibilitychange', function () { on = !document.hidden; go(); });
+  }
+
   function stage() {
     var hs = $('.hero-stage'), st = $('.place-stage');
-    // герой: рябь постоянная, без смен при прокрутке
-    var hTurb = $('#rip-t');
-    if (fine && !reduce) {
-      var hp = 0, hOn = true, hn = 0;
-      ScrollTrigger.create({ trigger: hs, start: 'top bottom', end: 'bottom top', onToggle: function (s) { hOn = s.isActive; } });
-      gsap.ticker.add(function () {
-        if (!hOn || (++hn % 3)) return;
-        hp += .02;
-        hTurb.setAttribute('baseFrequency', (0.004 + Math.sin(hp * .7) * .0012).toFixed(5) + ' ' + (0.085 + Math.sin(hp) * .012).toFixed(5));
-      });
-    }
+    heroWater();
     // «Место»: озеро -> ветер -> вода
     var disp = $('#rip2-d'), refl = $('.sc-reflect', st);
     var ctl = $$('.scene-ctl button', st), bar = $('.ctl-line b', st);
@@ -325,9 +369,7 @@
     if (!reduce) {
       var hero = $('.hero-copy'), h1 = $('.h1', hero);
       var intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      intro.from($('.hero-scene .sc-drift', hs), { scale: 1.06, duration: 2.2, ease: 'power2.out' }, 0)
-        .from($$('.hero-scene .sc-glint', hs), { opacity: 0, duration: 1.4 }, .2)
-        .from('.hero-copy .kicker', { opacity: 0, y: 16, duration: .8 }, .3);
+      intro.from('.hero-copy .kicker', { opacity: 0, y: 16, duration: .8 }, .3);
       if (window.SplitText && doc.fonts) {
         gsap.set(h1, { opacity: 0 });
         doc.fonts.ready.then(function () {
