@@ -325,8 +325,8 @@
     if (!reduce) {
       var hero = $('.hero-copy'), h1 = $('.h1', hero);
       var intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      intro.from($('.sc-above .sc-drift', hs), { scale: 1.06, duration: 2.2, ease: 'power2.out' }, 0)
-        .from($('.sc-water', hs), { opacity: 0, duration: 1.4 }, .2)
+      intro.from($('.hero-scene .sc-drift', hs), { scale: 1.06, duration: 2.2, ease: 'power2.out' }, 0)
+        .from($$('.hero-scene .sc-glint', hs), { opacity: 0, duration: 1.4 }, .2)
         .from('.hero-copy .kicker', { opacity: 0, y: 16, duration: .8 }, .3);
       if (window.SplitText && doc.fonts) {
         gsap.set(h1, { opacity: 0 });
