@@ -229,6 +229,15 @@ ul{list-style:none}
   .stage[data-state="hero"] .scene-ctl{opacity:0;pointer-events:none}
   .scene-ctl{transition:opacity var(--t2) var(--ease),bottom .7s var(--ease)}
 }
+/* мобильный герой: картинка сверху, текст под ней, обычный поток без 100svh (04.12.2026) */
+@media (max-width:820px){
+  .stage.hero-stage{height:auto}
+  .hero-stage .stage-pin{position:relative;height:auto;padding-top:var(--hdr);display:flex;flex-direction:column}
+  .hero-scene{position:relative;inset:auto;height:clamp(230px,64vw,420px);transition:none;background:#6AA6F0}
+  .hero-scene .sc-drift{-webkit-mask-image:none;mask-image:none}
+  .hb-veil{display:none}
+  .hero-copy{position:relative;top:auto;left:auto;right:auto;width:auto;padding:22px 20px 36px}
+}
 @media (max-width:820px) and (max-height:720px){
   .stage-copy{top:calc(var(--hdr) + 8px)}
   .kicker{font-size:11px;letter-spacing:.11em;margin-bottom:10px}
