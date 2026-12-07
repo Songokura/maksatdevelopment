@@ -12,18 +12,18 @@
 
   /* ---------- язык ---------- */
   var RU = {
-    'apt.n82': '2-комнатная квартира 81,27' + NB + 'м²',
-    'apt.n101': '2-комнатная квартира 100,52' + NB + 'м²',
-    'apt.n125': '3-комнатная квартира 124,97' + NB + 'м²',
-    'apt.n3': '3-комнатная квартира 145-149' + NB + 'м²',
-    'apt.n4': '4-комнатная квартира 175-179' + NB + 'м²',
+    'apt.n82': '2-комнатная квартира, 82' + NB + 'м²',
+    'apt.n101': '2-комнатная квартира, 101' + NB + 'м²',
+    'apt.n125': '3-комнатная квартира, 125' + NB + 'м²',
+    'apt.n3': '3-комнатная квартира, 145-149' + NB + 'м²',
+    'apt.n4': '4-комнатная квартира, 175-179' + NB + 'м²',
     'apt.m2': 'м²', 'apt.cur': 'тг', 'apt.range': 'от {a} до {b}' + NB + '{cur}',
-    'apt.pay1': '100% оплата или стандартная ипотека', 'apt.pay2': 'рассрочка от застройщика',
-    'wa.general': 'Здравствуйте! Интересует квартира в Bereke Park. Подскажите, пожалуйста, какие квартиры сейчас в продаже.',
-    'wa.card': 'Здравствуйте! Интересует квартира в Bereke Park:\n{name}\nОплата: {pay}\nПодскажите, пожалуйста, наличие и этаж.',
-    'wa.incl': 'Здравствуйте! Уточните, пожалуйста, условия по кладовой и парковочному месту в Bereke Park.',
-    'wa.visit': 'Здравствуйте! Хочу приехать в офис продаж Bereke Park. Когда удобно?',
-    'wa.form': 'Здравствуйте! Заявка с сайта Bereke Park. Имя: {name}. Телефон: {phone}. Комнат: {rooms}. Оплата: {pay}.'
+    'apt.pay1': 'Полная оплата или стандартная ипотека', 'apt.pay2': 'Рассрочка от застройщика',
+    'wa.general': 'Здравствуйте! Подскажите, пожалуйста, какие квартиры сейчас доступны в Bereke Park.',
+    'wa.card': 'Здравствуйте! Меня интересует {name} в Bereke Park. Способ оплаты - {pay}. Подскажите, пожалуйста, на каких этажах есть такая планировка.',
+    'wa.incl': 'Здравствуйте! Подскажите, пожалуйста, на каких условиях предоставляются кладовая и парковочное место при покупке квартиры в Bereke Park.',
+    'wa.visit': 'Здравствуйте! Хочу записаться на просмотр квартир в Bereke Park. Какое время можно выбрать?',
+    'wa.form': 'Здравствуйте! Хочу подобрать квартиру в Bereke Park. Меня зовут {name}, мой телефон - {phone}. Количество комнат - {rooms}. Способ оплаты - {pay}.'
   };
   var lang = 'ru', dict = null, orig = new Map();
   var nodes = $$('[data-i18n]');
@@ -174,7 +174,7 @@
   function menu(open) { mnav.hidden = !open; doc.body.classList.toggle('menu-open', open); burger.setAttribute('aria-expanded', String(open)); if (lenis) { open ? lenis.stop() : lenis.start(); } }
   burger.addEventListener('click', function () { menu(mnav.hidden); });
   doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !mnav.hidden) { menu(false); burger.focus(); } });
-  window.matchMedia('(min-width: 1361px)').addEventListener('change', function (m) { if (m.matches && !mnav.hidden) menu(false); });
+  window.matchMedia('(min-width: 1400px)').addEventListener('change', function (m) { if (m.matches && !mnav.hidden) menu(false); });
   mnav.addEventListener('click', function (e) { if (e.target.closest('a')) menu(false); });
   var hdr = $('#hdr');
   function onScrollHdr() { var st = $('.stage'); hdr.classList.toggle('solid', window.scrollY > st.offsetTop + st.offsetHeight - 80 || window.innerWidth <= 820); }
