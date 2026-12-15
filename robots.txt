@@ -9,4 +9,4 @@ Allow: /
 Disallow: /assets/lang/
 Disallow: /*lang=kk
 
-Sitemap: https://berekepark.kz/sitemap.xml
+Sitemap: https://www.berekepark.kz/sitemap.xml
