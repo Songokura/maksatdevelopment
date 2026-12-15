@@ -441,3 +441,24 @@
     if (l && l !== 'ru' && /^(kk|en)$/.test(l)) setLang(l, false);
   })();
 })();
+
+/* Ссылка «Ход строительства»: клиент меняет её в Google-таблице, без перезаливки сайта */
+(function(){
+  var SHEET='https://docs.google.com/spreadsheets/d/1pVR2-Uz014StwPArpfRMux6HaTNk64UAj72JoXnVGgM/export?format=csv';
+  var links=document.querySelectorAll('a[data-ig-progress]');
+  if(!links.length||!window.fetch)return;
+  function apply(u){
+    if(!/^https:\/\/(www\.)?instagram\.com\/[A-Za-z0-9_.\/?=&%-]+$/.test(u))return;
+    for(var i=0;i<links.length;i++)links[i].href=u;
+  }
+  function parse(csv){
+    var row=(csv.split(/\r?\n/)[1]||'');
+    var m=row.match(/(https:\/\/[^\s",]+)/);
+    return m?m[1]:'';
+  }
+  try{var c=JSON.parse(sessionStorage.getItem('bpIg')||'null');if(c&&Date.now()-c.t<300000){apply(c.u);return;}}catch(e){}
+  fetch(SHEET).then(function(r){return r.ok?r.text():'';}).then(function(t){
+    var u=parse(t);if(!u)return;apply(u);
+    try{sessionStorage.setItem('bpIg',JSON.stringify({u:u,t:Date.now()}));}catch(e){}
+  }).catch(function(){});
+})();

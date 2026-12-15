@@ -410,11 +410,11 @@ ul{list-style:none}
 .dev-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(14px,2vw,28px) clamp(24px,4vw,70px);grid-template-areas:"a c" "b c";align-items:start}
 .dv1{grid-area:a}.dv1 img{aspect-ratio:3/2}
 .dv2{grid-area:b;width:62%;margin-left:auto}.dv2 img{aspect-ratio:3/2}
-.revs{grid-area:c;display:grid;gap:26px;align-content:start}
+.revs{grid-area:c;display:grid;gap:18px;align-content:start}
 .revs h3{font:500 13px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--water)}
-.revs blockquote{padding:24px 0 0;border-top:1px solid var(--line)}
-.revs blockquote p{font:500 italic clamp(24px,2.3vw,34px)/1.18 var(--serif)}
-.revs cite{display:block;margin-top:14px;font-style:normal;font-size:15px;color:var(--muted)}
+.revs blockquote{padding:18px 0 0;border-top:1px solid var(--line)}
+.revs blockquote p{font:500 italic clamp(21px,1.75vw,26px)/1.22 var(--serif)}
+.revs cite{display:block;margin-top:8px;font-style:normal;font-size:15px;color:var(--muted)}
 .revs .tlink{justify-self:start}
 @media (max-width:900px){.dev-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "b" "c"}}
 
@@ -517,8 +517,10 @@ ul{list-style:none}
 .cont-office .hero-btns{margin-top:28px}
 .cont-ig{margin-top:14px}
 .cont-office .office-media{padding-bottom:0;position:sticky;top:100px}
-.cont-office .office-media .ph img{aspect-ratio:4/5}
-@media (max-width:900px){.cont-office{grid-template-columns:minmax(0,1fr)}.cont-office .office-media{position:relative;top:auto;order:-1}.cont-office .office-media .ph img{aspect-ratio:3/2}.area-pts{grid-template-columns:minmax(0,1fr)}}
+.cont-office .office-media{padding-bottom:clamp(40px,6vw,90px)}
+.cont-office .office-media .of1{width:92%}.cont-office .office-media .ph img{aspect-ratio:4/3}
+.cont-office .office-media .of2{position:absolute;right:0;bottom:0;width:42%;margin:0;border:8px solid var(--paper);box-shadow:0 24px 60px -18px rgba(14,27,61,.45);z-index:2}
+@media (max-width:900px){.cont-office{grid-template-columns:minmax(0,1fr)}.cont-office .office-media{position:relative;top:auto;order:-1}.cont-office .office-media .ph img{aspect-ratio:3/2}.cont-office .office-media .of1{width:100%}.cont-office .office-media .of2{width:44%;border-width:5px}.cont-office .office-media .of2 img{aspect-ratio:4/3}.area-pts{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){.pay-in .pay-col{padding:14px 0 16px}.pay-in .pay-num{margin-top:6px}.pay-in .pay-num b{font-size:36px}.pay-in .pay-bar{margin-top:12px}.pay-in .pay-t{margin-top:10px}.pay-in .pay-foot{margin-top:18px;gap:12px}.office-dl>div{grid-template-columns:96px minmax(0,1fr);gap:12px;padding:12px 0}.office-dl dt{word-break:break-word}}
 
 /* правки 30.11.2026: пропорции, район, застройщик */

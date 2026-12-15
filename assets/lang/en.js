@@ -55,7 +55,7 @@ window.SITE_EN = {
 "faq.q4":"Are there shops, schools and kindergartens nearby?","faq.a4":"Shops, schools and kindergartens already operate in neighbouring micro-districts. Bereke Park is developing its own infrastructure too - in particular, the Bereke Center multifunctional centre is under construction.",
 "dev.kicker":"Developer","dev.lead":"We have been building residential homes in Aktobe since 2022. You can buy an apartment directly from the developer.","dev.h3":"Buyer reviews on 2GIS",
 "dev.r1":"“I really liked the buildings and apartments at Bereke Park.”","dev.r1a":"Irina U.",
-"dev.r2":"“I really liked the Bereke Park residential complex. Very elite apartments. My verdict: worth buying!”","dev.r2a":"Kalybek B.",
+"dev.r2":"“I really liked the Bereke Park residential complex. Very elite apartments. My verdict: worth buying!”","dev.r2a":"Kalybek B.","dev.r3":"“Modern and stylish. I liked the “city within a city” concept. Unusual design and architecture.”","dev.r3a":"Viktor Z.","dev.r4":"“I think it is a good residential complex!”","dev.r4a":"Yulia V.","dev.r5":"“A great residential area! I like everything here!”","dev.r5a":"Gulmira B.",
 "dev.all":"All reviews on 2GIS",
 "office.kicker":"Sales office","office.h2":"Bereke&nbsp;Park sales office",
 "office.lead":"Come to the office: we will show you the buildings, the apartments and the grounds, and answer questions about payment and documents.",
