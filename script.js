@@ -63,6 +63,15 @@
   }
   $$('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang, true); }); });
 
+  /* ---------- конверсии Google Ads ---------- */
+  var AW = 'AW-18636467353/', CONV = { tel: AW + 'quTVCIm6680dEJnZx7ZF', contact: AW + 'cE_5CIG45M0dEJnZx7ZF', form: AW + 'nE8mCPj35M0dEJnZx7ZF' };
+  function conv(k) { if (typeof window.gtag === 'function') window.gtag('event', 'conversion', { 'send_to': CONV[k], 'value': 1.0, 'currency': 'USD' }); }
+  doc.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="tel:"],a[href*="wa.me/"],a[href*="instagram.com"],a[href*="t.me/"],a[href^="mailto:"]');
+    if (!a) return;
+    conv(a.getAttribute('href').indexOf('tel:') === 0 ? 'tel' : 'contact');
+  });
+
   /* ---------- WhatsApp: текст собирается в момент клика ---------- */
   function waUrl(text) { return WA + '?text=' + encodeURIComponent(text); }
   function payName() { return plain(t(state.pay === 1 ? 'apt.pay1' : 'apt.pay2')); }
@@ -175,6 +184,7 @@
     if (!name) { f.name.focus(); return; }
     var txt = plain(t('wa.form')).replace('{name}', name).replace('{phone}', phone).replace('{rooms}', f.rooms.value).replace('{pay}', plain(t(form.querySelector('input[name=pay]:checked').dataset.k)));
     $('.form-ok', form).hidden = false;
+    conv('form');
     window.open(waUrl(txt), '_blank', 'noopener');
   });
 
