@@ -37,9 +37,18 @@
       if (n.tagName === 'TITLE') doc.title = plain(v); else n.innerHTML = v;
     });
     root.lang = lang;
+    heroBanner();
     $$('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
     renderPicker(false);
     requestAnimationFrame(function () { movePills(); fitScene(); if (window.ScrollTrigger) ScrollTrigger.refresh(); });
+  }
+  // подпись на баннере героя нарисована в картинке - свой файл на каждый язык
+  function heroBanner() {
+    var im = $('.hb-img'); if (!im) return;
+    var p = 'assets/photos/hero-' + lang;
+    if (im.getAttribute('src') === p + '.webp') return;
+    im.srcset = p + '-s.webp 760w, ' + p + '-m.webp 1100w, ' + p + '.webp 1920w, ' + p + '-2560.webp 2560w';
+    im.src = p + '.webp';
   }
   function setLang(l, save) {
     if (save) { try { localStorage.setItem('bp-lang', l); } catch (e) {} }
