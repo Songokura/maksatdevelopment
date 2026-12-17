@@ -45,10 +45,10 @@
   // подпись на баннере героя нарисована в картинке - свой файл на каждый язык
   function heroBanner() {
     var im = $('.hb-img'); if (!im) return;
-    var p = 'assets/photos/hero-' + lang;
-    if (im.getAttribute('src') === p + '.webp') return;
-    im.srcset = p + '-s.webp 760w, ' + p + '-m.webp 1100w, ' + p + '.webp 1920w, ' + p + '-2560.webp 2560w';
-    im.src = p + '.webp';
+    var p = 'assets/photos/hero-' + lang, v = '.webp?v=20261217';
+    if (im.getAttribute('src') === p + v) return;
+    im.srcset = p + '-s' + v + ' 760w, ' + p + '-m' + v + ' 1100w, ' + p + v + ' 1920w, ' + p + '-2560' + v + ' 2560w';
+    im.src = p + v;
   }
   function setLang(l, save) {
     if (save) { try { localStorage.setItem('bp-lang', l); } catch (e) {} }
