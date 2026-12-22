@@ -257,8 +257,18 @@ ul{list-style:none}
   .states{margin-top:16px}
   .state{padding:10px 0}
 }
-/* крупный масштаб браузера: блок не сжимается ниже 620px */
-@media (min-width:821px){.stage.place-stage,.place-stage .stage-pin{min-height:620px}}
+/* крупный масштаб браузера: блок не сжимается ниже 640px */
+@media (min-width:821px){
+  .stage.place-stage,.place-stage .stage-pin{min-height:640px}
+  /* переключатель справа, под подписью холма: не закрывает воду и дома */
+  .place-stage .scene-ctl{left:auto;right:min(var(--gut),5.7vw);bottom:auto;top:min(61% + 14.4vw,100% - 62px)}
+}
+@media (min-width:821px) and (min-height:700px) and (max-height:800px){
+  .place-copy{top:calc(var(--hdr) + 34px)}
+  .place-copy .h2{font-size:clamp(32px,3.4vw,54px)}
+  .states{margin-top:22px}
+  .state{padding:13px 0}
+}
 @media (hover:none){.sc-reflect .sc-drift,.hero-scene .sc-drift{animation:none}}
 
 /* ===== квартиры ===== */
