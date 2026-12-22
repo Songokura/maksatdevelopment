@@ -257,6 +257,8 @@ ul{list-style:none}
   .states{margin-top:16px}
   .state{padding:10px 0}
 }
+/* крупный масштаб браузера: блок не сжимается ниже 620px */
+@media (min-width:821px){.stage.place-stage,.place-stage .stage-pin{min-height:620px}}
 @media (hover:none){.sc-reflect .sc-drift,.hero-scene .sc-drift{animation:none}}
 
 /* ===== квартиры ===== */
