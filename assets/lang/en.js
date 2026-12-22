@@ -14,7 +14,7 @@ window.SITE_EN = {
 "place.lead":"The residential district is being built in an environmentally clean part of Aktobe, around its own lake.",
 "place.s1":"Lake","place.s1t":"The lake lies at the centre of the residential area. You can walk down to the water for an evening stroll right within your own district.",
 "place.s2":"Steppe wind","place.s2t":"The district is well ventilated by winds blowing in from the steppe in the south-west.",
-"place.s3":"Floods","place.s3t":"To protect the grounds from floods, the developer has dug three canals - two inlet and one outlet. They divert floodwater away from the homes.",
+"place.hill":"on high ground","place.s3":"Floods","place.s3t":"To protect the grounds from floods, the developer has dug three canals - two inlet and one outlet. They divert floodwater away from the homes.",
 "apt.kicker":"Apartments and prices","apt.h2":"Floor plans and apartment prices",
 "apt.lead":"Choose the number of rooms and the payment method to see the floor plan, area and price of the apartment.",
 "apt.r2":"2 rooms","apt.r3":"3 rooms","apt.r4":"4 rooms",
