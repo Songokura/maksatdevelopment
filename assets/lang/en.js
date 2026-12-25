@@ -6,7 +6,7 @@ window.SITE_EN = {
 "nav.place":"Location","nav.apt":"Apartments and prices","nav.pay":"Purchase terms","nav.home":"Buildings","nav.area":"District","nav.dev":"Developer","nav.cont":"Contacts",
 "ui.wa":"Message on WhatsApp","ui.call":"Call","ui.ig":"Construction progress on Instagram",
 "logo.t":"LLP","place.n":"N","place.swl":"South-west wind","place.sw":"SW",
-"hero.kicker":"Aktobe · Five-storey monolithic buildings · Apartments from the developer",
+"hero.kicker":"Aktobe&nbsp;· Modern low-rise buildings&nbsp;· Panoramic façade glazing&nbsp;· Apartments from the developer",
 "hero.h1":"Elite apartments <em>by&nbsp;a private lake</em> in&nbsp;Aktobe",
 "hero.lead":"Choose an apartment of 82 to 179&nbsp;m² with two, three or four rooms. With full payment or a standard mortgage, prices start from 405,000&nbsp;KZT/m².",
 "hero.btn1":"Choose an apartment",
